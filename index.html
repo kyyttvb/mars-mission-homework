@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 24: Mars Mission — Homework</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        nebula: '#faf6f8'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-nebula bg-[radial-gradient(#e5d5e0_1px,transparent_1px)] [background-size:22px_22px] text-slate-800 font-body antialiased min-h-screen py-6 px-4 sm:py-10 sm:px-6">
+
+    <!-- Floating Incomplete Warning Toast -->
+    <div
+        id="incomplete-toast"
+        role="alert"
+        aria-live="assertive"
+        class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-rose-600 text-white rounded-2xl shadow-xl shadow-rose-950/30 px-5 py-4 flex items-center justify-between gap-3 border border-rose-400/70"
+    >
+        <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0 text-lg">
+                ⚠️
+            </span>
+            <div>
+                <p class="font-sans font-extrabold text-sm sm:text-base leading-snug">Oops, ти ще не все виконав</p>
+                <p id="toast-detail" class="text-xs text-rose-100 mt-0.5">Заповни всі підсвічені червоним пункти та спробуй ще раз.</p>
+            </div>
+        </div>
+        <button
+            type="button"
+            id="close-toast-btn"
+            aria-label="Close warning"
+            class="p-2 rounded-xl hover:bg-white/15 transition shrink-0"
+        >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Main Centered Container -->
+    <div class="max-w-3xl mx-auto space-y-6 sm:space-y-8">
+
+        <!-- Header Card: Martian Dusk / Cosmic Plum-Coral Theme -->
+        <header class="bg-white rounded-3xl shadow-md shadow-fuchsia-950/10 border border-fuchsia-900/10 overflow-hidden">
+            <div class="relative bg-[linear-gradient(135deg,#3b0764_0%,#86198f_52%,#c2410c_100%)] px-6 py-7 sm:px-8 sm:py-9 text-white overflow-hidden">
+                <!-- Decorative Nebula Orbs -->
+                <div class="pointer-events-none absolute -top-14 -right-14 w-52 h-52 rounded-full bg-orange-300/15"></div>
+                <div class="pointer-events-none absolute -bottom-20 right-16 w-40 h-40 rounded-full bg-fuchsia-300/15"></div>
+
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-orange-100 text-xs font-bold tracking-wider uppercase mb-3">
+                        <span>🪐</span>
+                        <span>Lesson 24 • Practice &amp; Consolidation</span>
+                    </div>
+                    <h1 class="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                        🚀 Mars Mission: Home Practice
+                    </h1>
+                    <p class="text-fuchsia-50/95 mt-2 text-sm sm:text-base max-w-xl">
+                        Review your space vocabulary and Passive Voice with 5 new mission challenges.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Student Name Input -->
+            <div class="p-6 sm:px-8 sm:py-6 bg-white">
+                <label for="studentName" class="block text-sm font-bold text-slate-800 mb-2">
+                    Your Name / Твоє ім'я <span class="text-rose-600">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    placeholder="Enter your first and last name..."
+                    autocomplete="name"
+                    class="w-full sm:max-w-md px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-700 focus:border-fuchsia-700 focus:bg-white transition"
+                >
+                <p id="name-error" class="hidden mt-2 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+                    <span>⚠️</span>
+                    <span>Please enter your name before submitting.</span>
+                </p>
+            </div>
+        </header>
+
+        <!-- Collapsible Study Guide: Vocabulary + Passive Voice -->
+        <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-200/90 overflow-hidden">
+            <button
+                type="button"
+                id="help-toggle"
+                aria-expanded="false"
+                aria-controls="help-panel"
+                class="w-full px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-between gap-4 text-left bg-fuchsia-50/70 hover:bg-fuchsia-50 transition cursor-pointer"
+            >
+                <div class="flex items-center gap-3.5">
+                    <span class="w-10 h-10 rounded-2xl bg-fuchsia-900 text-orange-200 flex items-center justify-center shrink-0 shadow-sm text-lg">
+                        🛰️
+                    </span>
+                    <div>
+                        <span class="block font-sans text-base sm:text-lg font-extrabold text-slate-900">Mission Help: Vocabulary &amp; Passive Voice</span>
+                        <span class="block text-xs sm:text-sm text-slate-600">Click to open or close your quick reminder before starting</span>
+                    </div>
+                </div>
+                <svg id="help-chevron" class="w-5 h-5 text-fuchsia-800 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+
+            <div id="help-panel" class="hidden border-t border-fuchsia-100 p-6 sm:p-8 bg-white space-y-6">
+                <!-- Vocabulary Quick List -->
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-800 mb-3">Key Space Words</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">airlock</strong> — two-door exit to space</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">life support system</strong> — oxygen, water &amp; heat</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">space debris</strong> — flying space junk/rocks</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">thruster</strong> — small rocket engine</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">habitat (hab)</strong> — Mars living base</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">to deploy</strong> — to open/release equipment</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">cryosleep</strong> — deep freeze sleep</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">to breach</strong> — to make a hole in a wall</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-fuchsia-950">crew</strong> — team of astronauts</div>
+                    </div>
+                </div>
+
+                <!-- Passive Voice Mini Guide -->
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-800 mb-3">Passive Voice Formula: be + V3 (Past Participle)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200">
+                            <div class="font-extrabold text-purple-950">Present Simple Passive</div>
+                            <div class="text-slate-600 mt-1"><strong>am / is / are + V3</strong></div>
+                            <div class="mt-2 bg-white rounded-lg px-2.5 py-1.5 text-purple-900 font-semibold border border-purple-100">
+                                "Oxygen is produced here."
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-200">
+                            <div class="font-extrabold text-orange-950">Past Simple Passive</div>
+                            <div class="text-slate-600 mt-1"><strong>was / were + V3</strong></div>
+                            <div class="mt-2 bg-white rounded-lg px-2.5 py-1.5 text-orange-900 font-semibold border border-orange-100">
+                                "The wall was breached."
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+                            <div class="font-extrabold text-amber-950">Future Simple Passive</div>
+                            <div class="text-slate-600 mt-1"><strong>will be + V3</strong></div>
+                            <div class="mt-2 bg-white rounded-lg px-2.5 py-1.5 text-amber-950 font-semibold border border-amber-100">
+                                "Panels will be deployed."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Homework Form -->
+        <form id="homework-form" class="space-y-6 sm:space-y-8" novalidate>
+
+            <!-- ========================================== -->
+            <!-- TASK 1: EMERGENCY SCENARIOS (MC — 6 PTS)   -->
+            <!-- ========================================== -->
+            <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-900/10 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Task 1 of 5 • Vocabulary</span>
+                        <h2 class="font-sans text-xl font-extrabold text-slate-900 mt-0.5">Mars Emergency Decisions</h2>
+                        <p class="text-sm text-slate-600 mt-1">Read each new situation on Mars and choose the best word or phrase to complete it.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            data-hint-target="hint-task-1"
+                            class="hint-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 hover:bg-amber-200 active:scale-95 transition"
+                        >
+                            <span>💡</span>
+                            <span>Hint</span>
+                        </button>
+                        <span id="task1-score-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-fuchsia-100 text-fuchsia-900"></span>
+                    </div>
+                </div>
+
+                <!-- Ukrainian Hint -->
+                <div id="hint-task-1" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm text-amber-950 flex items-start gap-2.5">
+                    <span class="text-base shrink-0">💡</span>
+                    <p>Прочитай кожну ситуацію на космічній станції та обери правильне слово з уроку.</p>
+                </div>
+
+                <div id="task1-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TASK 2: DAY 42 DIARY (DRAG & DROP — 6 PTS) -->
+            <!-- ========================================== -->
+            <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-900/10 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Task 2 of 5 • Vocabulary in Context</span>
+                        <h2 class="font-sans text-xl font-extrabold text-slate-900 mt-0.5">Astronaut's Diary: Day 42 on Mars</h2>
+                        <p class="text-sm text-slate-600 mt-1">Drag the words from the box into the correct gaps in Commander Maya's diary (or tap a word and then tap a gap).</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            id="t2-reset-btn"
+                            class="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition"
+                        >
+                            Reset
+                        </button>
+                        <button
+                            type="button"
+                            data-hint-target="hint-task-2"
+                            class="hint-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 hover:bg-amber-200 active:scale-95 transition"
+                        >
+                            <span>💡</span>
+                            <span>Hint</span>
+                        </button>
+                        <span id="task2-score-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-fuchsia-100 text-fuchsia-900"></span>
+                    </div>
+                </div>
+
+                <!-- Ukrainian Hint -->
+                <div id="hint-task-2" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm text-amber-950 flex items-start gap-2.5">
+                    <span class="text-base shrink-0">💡</span>
+                    <p>Перетягни слова з рамки у правильні пропуски в щоденнику командирки Маї (або натисни на слово, а потім на пропуск). Натисни на заповнений пропуск, щоб повернути слово назад.</p>
+                </div>
+
+                <!-- Draggable Word Bank -->
+                <div id="t2-word-bank-wrap" class="rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 p-4 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Word Bank — Drag or Tap</span>
+                        <span id="t2-selection-hint" class="hidden text-xs font-bold text-fuchsia-700">Now tap any gap below to place the word</span>
+                    </div>
+                    <div id="t2-word-bank" class="flex flex-wrap items-center gap-2 min-h-[44px]"></div>
+                </div>
+
+                <!-- Diary Card with 6 Dropzones -->
+                <div class="rounded-2xl bg-fuchsia-50/35 border border-slate-200 p-5 sm:p-6 space-y-4 text-sm sm:text-base text-slate-800 leading-[2.5]">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-fuchsia-200 text-xs font-bold text-fuchsia-900">
+                        📓 Log Entry #42 • Red Plains Base
+                    </div>
+                    <p>
+                        We finally woke up from six months of
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <button type="button" id="t2-drop-1" data-gap="1" class="t2-dropzone inline-flex items-center justify-center min-w-[100px] h-9 px-3 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white text-xs sm:text-sm font-bold text-slate-400 transition select-none"></button>
+                            <span id="t2-fb-1" class="hidden text-[11px] font-bold leading-tight mt-0.5"></span>
+                        </span>
+                        and landed safely! Our six-person
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <button type="button" id="t2-drop-2" data-gap="2" class="t2-dropzone inline-flex items-center justify-center min-w-[92px] h-9 px-3 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white text-xs sm:text-sm font-bold text-slate-400 transition select-none"></button>
+                            <span id="t2-fb-2" class="hidden text-[11px] font-bold leading-tight mt-0.5"></span>
+                        </span>
+                        immediately started setting up our new
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <button type="button" id="t2-drop-3" data-gap="3" class="t2-dropzone inline-flex items-center justify-center min-w-[96px] h-9 px-3 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white text-xs sm:text-sm font-bold text-slate-400 transition select-none"></button>
+                            <span id="t2-fb-3" class="hidden text-[11px] font-bold leading-tight mt-0.5"></span>
+                        </span>
+                        before the cold Martian night began.
+                    </p>
+                    <p>
+                        During the landing, our pilot fired the side
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <button type="button" id="t2-drop-4" data-gap="4" class="t2-dropzone inline-flex items-center justify-center min-w-[100px] h-9 px-3 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white text-xs sm:text-sm font-bold text-slate-400 transition select-none"></button>
+                            <span id="t2-fb-4" class="hidden text-[11px] font-bold leading-tight mt-0.5"></span>
+                        </span>
+                        to avoid a sharp rock that could have
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <button type="button" id="t2-drop-5" data-gap="5" class="t2-dropzone inline-flex items-center justify-center min-w-[100px] h-9 px-3 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white text-xs sm:text-sm font-bold text-slate-400 transition select-none"></button>
+                            <span id="t2-fb-5" class="hidden text-[11px] font-bold leading-tight mt-0.5"></span>
+                        </span>
+                        the hull. Right now, our engineer is going outside to
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <button type="button" id="t2-drop-6" data-gap="6" class="t2-dropzone inline-flex items-center justify-center min-w-[96px] h-9 px-3 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white text-xs sm:text-sm font-bold text-slate-400 transition select-none"></button>
+                            <span id="t2-fb-6" class="hidden text-[11px] font-bold leading-tight mt-0.5"></span>
+                        </span>
+                        a new radio antenna so we can send photos back to Earth!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TASK 3: PASSIVE VOICE CHECK (5 PTS)        -->
+            <!-- ========================================== -->
+            <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-900/10 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Task 3 of 5 • Grammar Revision</span>
+                        <h2 class="font-sans text-xl font-extrabold text-slate-900 mt-0.5">Mars Base: Passive Voice Check</h2>
+                        <p class="text-sm text-slate-600 mt-1">Click the correct Passive Voice form to complete each sentence about how the Mars base works.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            data-hint-target="hint-task-3"
+                            class="hint-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 hover:bg-amber-200 active:scale-95 transition"
+                        >
+                            <span>💡</span>
+                            <span>Hint</span>
+                        </button>
+                        <span id="task3-score-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-fuchsia-100 text-fuchsia-900"></span>
+                    </div>
+                </div>
+
+                <!-- Ukrainian Hint -->
+                <div id="hint-task-3" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm text-amber-950 flex items-start gap-2.5">
+                    <span class="text-base shrink-0">💡</span>
+                    <p>Обери правильну форму пасивного стану (<strong>Passive Voice: be + V3</strong>) для кожного речення. Звертай увагу на час (every hour, last night, tomorrow).</p>
+                </div>
+
+                <div id="task3-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TASK 4: SENTENCE BUILDER (4 PTS)           -->
+            <!-- ========================================== -->
+            <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-900/10 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Task 4 of 5 • Word Order</span>
+                        <h2 class="font-sans text-xl font-extrabold text-slate-900 mt-0.5">Build the Mission Report</h2>
+                        <p class="text-sm text-slate-600 mt-1">Click the word tiles in the correct order to make 4 space mission sentences.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            data-hint-target="hint-task-4"
+                            class="hint-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 hover:bg-amber-200 active:scale-95 transition"
+                        >
+                            <span>💡</span>
+                            <span>Hint</span>
+                        </button>
+                        <span id="task4-score-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-fuchsia-100 text-fuchsia-900"></span>
+                    </div>
+                </div>
+
+                <!-- Ukrainian Hint -->
+                <div id="hint-task-4" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm text-amber-950 flex items-start gap-2.5">
+                    <span class="text-base shrink-0">💡</span>
+                    <p>Натискай на слова у правильному порядку, щоб скласти речення. Натисни на слово у верхній рамці, щоб повернути його назад.</p>
+                </div>
+
+                <div id="task4-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TASK 5: CREATIVE WRITING (MANUAL REVIEW)   -->
+            <!-- ========================================== -->
+            <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-900/10 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700">Task 5 of 5 • Creative Writing</span>
+                        <h2 class="font-sans text-xl font-extrabold text-slate-900 mt-0.5">✍️ Mission Log &amp; Message Home</h2>
+                        <p class="text-sm text-slate-600 mt-1">Write short answers in English (3–4 sentences each). Try to use our new space words! Your teacher will check this part personally.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            data-hint-target="hint-task-5"
+                            class="hint-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 hover:bg-amber-200 active:scale-95 transition"
+                        >
+                            <span>💡</span>
+                            <span>Hint</span>
+                        </button>
+                        <span id="task5-status-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-950">
+                            Sent to teacher
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ukrainian Hint -->
+                <div id="hint-task-5" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 text-sm text-amber-950 flex items-start gap-2.5">
+                    <span class="text-base shrink-0">💡</span>
+                    <p>Напиши по 3–4 речення англійською для кожного завдання. Спробуй використати щонайменше 3 нові слова з уроку (<strong>airlock, crew, habitat, thruster, deploy, breach, life support system, space debris, cryosleep</strong>). Цю частину вчитель перевірить особисто.</p>
+                </div>
+
+                <div id="task5-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- SUBMISSION & RESULTS SECTION               -->
+            <!-- ========================================== -->
+            <section class="bg-white rounded-3xl shadow-sm border border-fuchsia-900/10 p-6 sm:p-8 space-y-5">
+                <!-- Inline Incomplete Warning Banner -->
+                <div id="inline-incomplete-banner" class="hidden rounded-2xl bg-rose-50 border-2 border-rose-400 p-4 flex items-center gap-3 text-rose-900">
+                    <span class="text-xl shrink-0">⚠️</span>
+                    <div>
+                        <p class="font-sans font-extrabold text-sm sm:text-base">Oops, ти ще не все виконав</p>
+                        <p id="inline-incomplete-detail" class="text-xs sm:text-sm text-rose-700 mt-0.5"></p>
+                    </div>
+                </div>
+
+                <!-- Required Ukrainian Warning Above Submit Button -->
+                <div class="rounded-2xl bg-amber-50 border border-amber-300/90 p-4 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-sm sm:text-base font-semibold text-amber-950">
+                        Перевір точність своїх відповідей ще раз перед надсиланням вчителю
+                    </p>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    id="submit-btn"
+                    class="w-full py-4 px-6 rounded-2xl bg-[linear-gradient(135deg,#581c87_0%,#86198f_52%,#c2410c_100%)] hover:brightness-110 active:scale-[0.99] text-white font-sans font-bold text-base sm:text-lg shadow-lg shadow-fuchsia-950/20 transition flex items-center justify-center gap-2.5 disabled:opacity-65 disabled:cursor-not-allowed"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                    <span id="submit-btn-text">Надіслати вчителю</span>
+                </button>
+
+                <!-- Results Summary Card -->
+                <div id="result-banner" class="hidden rounded-2xl p-5 sm:p-6 border transition-all space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h3 id="result-title" class="font-sans text-lg font-extrabold"></h3>
+                            <p id="result-message" class="text-sm mt-1"></p>
+                            <p class="text-xs font-semibold text-slate-600 mt-2">
+                                ✍️ Task 5 (Creative Writing): Sent to teacher for personal review.
+                            </p>
+                        </div>
+                        <div class="shrink-0 bg-white rounded-2xl px-5 py-3 text-center border border-black/10 shadow-sm">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Auto-Graded Score</div>
+                            <div id="result-score" class="font-sans text-2xl font-extrabold text-fuchsia-900 mt-0.5">0 / 21</div>
+                            <div id="result-percent" class="text-xs font-bold text-orange-600">0%</div>
+                        </div>
+                    </div>
+
+                    <div id="result-breakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3 border-t border-black/10 text-xs"></div>
+                </div>
+            </section>
+
+        </form>
+
+        <footer class="text-center text-xs text-slate-400 pb-6">
+            Lesson 24: Mars Mission — Home Practice
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // TELEGRAM BOT CONFIGURATION
+        // ==========================================
+        const BOT_TOKEN = "9000524592:AAFGz0I36Xc4XS2Y4qyNMfQzaxaWZMkLxGU";
+        const CHAT_ID = "749833850";
+
+        // ==========================================
+        // BRAND-NEW PRACTICE DATA & ANSWER KEYS
+        // ==========================================
+
+        // Task 1: Emergency Decisions — Multiple Choice (6 points)
+        const task1Data = [
+            {
+                id: 1,
+                question: "Before stepping out onto the red dust of Mars, put on your spacesuit and wait inside the ___ until the pressure drops.",
+                options: [
+                    { key: "A", text: "airlock" },
+                    { key: "B", text: "thruster" },
+                    { key: "C", text: "cryosleep" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 2,
+                question: "Warning! The oxygen level is falling and the base is getting freezing cold! We must repair the ___ right away.",
+                options: [
+                    { key: "A", text: "space debris" },
+                    { key: "B", text: "life support system" },
+                    { key: "C", text: "crew" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 3,
+                question: "Radar shows thousands of tiny pieces of broken satellites flying near our ship. Watch out for ___!",
+                options: [
+                    { key: "A", text: "habitat" },
+                    { key: "B", text: "airlock" },
+                    { key: "C", text: "space debris" }
+                ],
+                correct: "C"
+            },
+            {
+                id: 4,
+                question: "We are moving too fast toward the crater! Fire the right ___ to turn the spacecraft left.",
+                options: [
+                    { key: "A", text: "thruster" },
+                    { key: "B", text: "habitat" },
+                    { key: "C", text: "cryosleep" }
+                ],
+                correct: "A"
+            },
+            {
+                id: 5,
+                question: "We are 500 meters above the landing zone. Push the green button to ___ the parachute!",
+                options: [
+                    { key: "A", text: "breach" },
+                    { key: "B", text: "deploy" },
+                    { key: "C", text: "survive" }
+                ],
+                correct: "B"
+            },
+            {
+                id: 6,
+                question: "If a sharp meteor hits the metal wall at high speed, it could ___ the hull and let all the air escape.",
+                options: [
+                    { key: "A", text: "deploy" },
+                    { key: "B", text: "crew" },
+                    { key: "C", text: "breach" }
+                ],
+                correct: "C"
+            }
+        ];
+
+        // Task 2: Astronaut's Diary — Drag & Drop (6 points)
+        const task2Answers = [
+            { id: 1, answer: "cryosleep" },
+            { id: 2, answer: "crew" },
+            { id: 3, answer: "habitat" },
+            { id: 4, answer: "thrusters" },
+            { id: 5, answer: "breached" },
+            { id: 6, answer: "deploy" }
+        ];
+
+        const task2WordPool = [
+            { id: "t2w-1", word: "cryosleep" },
+            { id: "t2w-2", word: "crew" },
+            { id: "t2w-3", word: "habitat" },
+            { id: "t2w-4", word: "thrusters" },
+            { id: "t2w-5", word: "breached" },
+            { id: "t2w-6", word: "deploy" }
+        ];
+
+        // Task 3: Passive Voice Check (5 points)
+        const task3Data = [
+            {
+                id: 1,
+                before: "Fresh oxygen",
+                after: "by the life support system every hour.",
+                choices: ["is produced", "produces", "was produce"],
+                correct: "is produced"
+            },
+            {
+                id: 2,
+                before: "Last night, the storage wall",
+                after: "by a small piece of space debris.",
+                choices: ["breached", "was breached", "is breached"],
+                correct: "was breached"
+            },
+            {
+                id: 3,
+                before: "Tomorrow morning, the new solar panels",
+                after: "near the main habitat.",
+                choices: ["will deploy", "were deployed", "will be deployed"],
+                correct: "will be deployed"
+            },
+            {
+                id: 4,
+                before: "During long space flights, astronauts",
+                after: "safe inside cryosleep pods.",
+                choices: ["are kept", "keep", "is kept"],
+                correct: "are kept"
+            },
+            {
+                id: 5,
+                before: "Both airlock doors",
+                after: "by the computer before anyone goes outside.",
+                choices: ["checked", "are checked", "checks"],
+                correct: "are checked"
+            }
+        ];
+
+        // Task 4: Sentence Builder (4 points)
+        const task4Data = [
+            {
+                id: 1,
+                words: ["The", "crew", "lives", "in", "a", "warm", "habitat"],
+                correct: "The crew lives in a warm habitat"
+            },
+            {
+                id: 2,
+                words: ["The", "emergency", "parachute", "was", "deployed", "on", "time"],
+                correct: "The emergency parachute was deployed on time"
+            },
+            {
+                id: 3,
+                words: ["Space", "debris", "can", "breach", "the", "spaceship", "wall"],
+                correct: "Space debris can breach the spaceship wall"
+            },
+            {
+                id: 4,
+                words: ["Oxygen", "is", "made", "by", "the", "life", "support", "system"],
+                correct: "Oxygen is made by the life support system"
+            }
+        ];
+
+        // Task 5: Creative Writing (2 brand-new prompts, manual teacher review)
+        const task5Data = [
+            {
+                id: 1,
+                badge: "Emergency Log",
+                question: "Red Alert on Mars! Imagine an alarm rings in your base because of a dust storm or space debris. Write 3–4 sentences about what happened and how your crew fixed it. (Try to use at least 3 lesson words!)"
+            },
+            {
+                id: 2,
+                badge: "Message to Earth",
+                question: "Write a short message (3–4 sentences) to your family or best friend from Mars. Tell them what life inside the habitat is like and what you miss most about Earth."
+            }
+        ];
+
+        // ==========================================
+        // APPLICATION STATE
+        // ==========================================
+        const t1State = {};
+        let t2ShuffledBank = [];
+        const t2Placed = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
+        let t2SelectedChipId = null;
+        let t2Graded = null;
+        const t3State = {};
+        const t4State = {};
+
+        let isSubmittedAndLocked = false;
+        let lastPreparedReport = null;
+        let toastTimer = null;
+
+        // ==========================================
+        // HELPER UTILITIES
+        // ==========================================
+
+        function shuffleArray(list) {
+            const copy = list.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        function shuffleWordsNotIdentical(words) {
+            const items = words.map((word, idx) => ({ id: "tile-" + idx, word: word }));
+            if (items.length <= 1) return items;
+            for (let attempt = 0; attempt < 15; attempt++) {
+                const shuffled = shuffleArray(items);
+                if (shuffled.map((x) => x.word).join(" ") !== words.join(" ")) {
+                    return shuffled;
+                }
+            }
+            return items;
+        }
+
+        function markMissing(el) {
+            el.classList.add("border-rose-500", "ring-2", "ring-rose-300", "bg-rose-50/70");
+        }
+
+        function clearMissing(el) {
+            el.classList.remove("border-rose-500", "ring-2", "ring-rose-300", "bg-rose-50/70");
+        }
+
+        function showIncompleteWarning(missingCount) {
+            const detailMsg = "Залишилось заповнити: " + missingCount + " полів/завдань.";
+            const toast = document.getElementById("incomplete-toast");
+            const toastDetail = document.getElementById("toast-detail");
+            const inlineBanner = document.getElementById("inline-incomplete-banner");
+            const inlineDetail = document.getElementById("inline-incomplete-detail");
+
+            toastDetail.textContent = detailMsg;
+            inlineDetail.textContent = detailMsg;
+            toast.classList.remove("hidden");
+            inlineBanner.classList.remove("hidden");
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 5000);
+        }
+
+        function hideIncompleteWarning() {
+            document.getElementById("incomplete-toast").classList.add("hidden");
+            document.getElementById("inline-incomplete-banner").classList.add("hidden");
+        }
+
+        function showScoreBadge(elId, score, total) {
+            const badge = document.getElementById(elId);
+            if (!badge) return;
+            badge.textContent = score + " / " + total;
+            badge.classList.remove("hidden");
+        }
+
+        function setCardGradeStyle(card, isCorrect) {
+            card.classList.remove(
+                "border-slate-200", "bg-slate-50/60",
+                "border-rose-500", "ring-2", "ring-rose-300", "bg-rose-50/70",
+                "border-emerald-500", "bg-emerald-50/60"
+            );
+            if (isCorrect) {
+                card.classList.add("border-emerald-500", "bg-emerald-50/60");
+            } else {
+                card.classList.add("border-rose-500", "bg-rose-50/60");
+            }
+        }
+
+        // ==========================================
+        // TASK 1: MULTIPLE CHOICE
+        // ==========================================
+
+        function renderTask1() {
+            const container = document.getElementById("task1-container");
+            container.innerHTML = "";
+
+            task1Data.forEach((item) => {
+                const card = document.createElement("div");
+                card.id = "t1-card-" + item.id;
+                card.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 transition-all space-y-3";
+
+                const qText = document.createElement("p");
+                qText.className = "font-semibold text-slate-900 text-sm sm:text-base leading-snug";
+                qText.textContent = item.id + ". " + item.question;
+                card.appendChild(qText);
+
+                const grid = document.createElement("div");
+                grid.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5";
+
+                item.options.forEach((opt) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.dataset.optKey = opt.key;
+                    btn.className = "t1-opt text-left px-3.5 py-3 rounded-xl border border-slate-200 bg-white hover:border-fuchsia-500 hover:bg-fuchsia-50/50 text-sm font-medium text-slate-700 transition flex items-center gap-2.5 active:scale-[0.99]";
+
+                    const badge = document.createElement("span");
+                    badge.className = "opt-badge w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 transition";
+                    badge.textContent = opt.key;
+
+                    const label = document.createElement("span");
+                    label.textContent = opt.text;
+
+                    btn.appendChild(badge);
+                    btn.appendChild(label);
+                    btn.addEventListener("click", () => {
+                        if (isSubmittedAndLocked) return;
+                        t1State[item.id] = opt.key;
+                        clearMissing(card);
+                        card.querySelectorAll(".t1-opt").forEach((b) => {
+                            const bBadge = b.querySelector(".opt-badge");
+                            if (b.dataset.optKey === opt.key) {
+                                b.className = "t1-opt text-left px-3.5 py-3 rounded-xl border-2 border-fuchsia-800 bg-fuchsia-50 text-sm font-bold text-fuchsia-950 transition flex items-center gap-2.5 shadow-sm";
+                                bBadge.className = "opt-badge w-6 h-6 rounded-lg bg-fuchsia-800 text-white font-bold text-xs flex items-center justify-center shrink-0 transition";
+                            } else {
+                                b.className = "t1-opt text-left px-3.5 py-3 rounded-xl border border-slate-200 bg-white hover:border-fuchsia-500 hover:bg-fuchsia-50/50 text-sm font-medium text-slate-700 transition flex items-center gap-2.5 active:scale-[0.99]";
+                                bBadge.className = "opt-badge w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 transition";
+                            }
+                        });
+                    });
+                    grid.appendChild(btn);
+                });
+
+                card.appendChild(grid);
+
+                const fb = document.createElement("p");
+                fb.id = "t1-fb-" + item.id;
+                fb.className = "hidden text-xs font-bold";
+                card.appendChild(fb);
+
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // TASK 2: DIARY DRAG & DROP
+        // ==========================================
+
+        function getPlacedTask2Ids() {
+            const ids = new Set();
+            Object.keys(t2Placed).forEach((gapKey) => {
+                if (t2Placed[gapKey]) ids.add(t2Placed[gapKey].id);
+            });
+            return ids;
+        }
+
+        function renderTask2() {
+            const bankEl = document.getElementById("t2-word-bank");
+            const selHint = document.getElementById("t2-selection-hint");
+            const placedIds = getPlacedTask2Ids();
+            bankEl.innerHTML = "";
+            let remaining = 0;
+
+            t2ShuffledBank.forEach((chip) => {
+                if (placedIds.has(chip.id)) return;
+                remaining++;
+
+                const isSelected = t2SelectedChipId === chip.id;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.draggable = !isSubmittedAndLocked;
+                btn.textContent = chip.word;
+                btn.className = isSelected
+                    ? "t2-chip px-3.5 py-2 rounded-xl bg-fuchsia-800 text-white border-2 border-fuchsia-950 text-xs sm:text-sm font-bold shadow-md ring-2 ring-fuchsia-300 cursor-grab active:cursor-grabbing transition scale-105 select-none"
+                    : "t2-chip px-3.5 py-2 rounded-xl bg-white hover:bg-fuchsia-50 border-2 border-fuchsia-200 hover:border-fuchsia-500 text-fuchsia-950 text-xs sm:text-sm font-bold shadow-sm cursor-grab active:cursor-grabbing transition active:scale-95 select-none";
+
+                btn.addEventListener("dragstart", (e) => {
+                    if (isSubmittedAndLocked) return;
+                    t2SelectedChipId = null;
+                    e.dataTransfer.setData("text/plain", JSON.stringify({ source: "bank", chipId: chip.id }));
+                    e.dataTransfer.effectAllowed = "move";
+                    btn.classList.add("opacity-50");
+                });
+
+                btn.addEventListener("dragend", () => btn.classList.remove("opacity-50"));
+
+                btn.addEventListener("click", () => {
+                    if (isSubmittedAndLocked) return;
+                    t2SelectedChipId = t2SelectedChipId === chip.id ? null : chip.id;
+                    renderTask2();
+                });
+
+                bankEl.appendChild(btn);
+            });
+
+            if (remaining === 0) {
+                const doneMsg = document.createElement("span");
+                doneMsg.className = "text-xs sm:text-sm font-semibold text-fuchsia-800/80 select-none";
+                doneMsg.textContent = "All words placed! Click or drag any word in the diary to move it back. ✓";
+                bankEl.appendChild(doneMsg);
+            }
+
+            selHint.classList.toggle("hidden", !t2SelectedChipId);
+
+            task2Answers.forEach((item) => {
+                const dropEl = document.getElementById("t2-drop-" + item.id);
+                const placedChip = t2Placed[item.id];
+                const gradeResult = t2Graded ? t2Graded[item.id] : null;
+
+                dropEl.draggable = Boolean(placedChip) && !isSubmittedAndLocked;
+                dropEl.textContent = placedChip ? placedChip.word : "gap #" + item.id;
+
+                let cls = "t2-dropzone inline-flex items-center justify-center min-w-[96px] h-9 px-3 rounded-xl text-xs sm:text-sm font-bold transition select-none ";
+                if (gradeResult === true) {
+                    cls += "border-2 border-emerald-600 bg-emerald-50 text-emerald-800 shadow-sm";
+                } else if (gradeResult === false) {
+                    cls += "border-2 border-rose-600 bg-rose-50 text-rose-700 shadow-sm";
+                } else if (placedChip) {
+                    cls += "border-2 border-fuchsia-800 bg-fuchsia-800 text-white shadow-sm hover:bg-fuchsia-900 cursor-grab active:cursor-grabbing";
+                } else if (t2SelectedChipId) {
+                    cls += "border-2 border-dashed border-fuchsia-600 bg-fuchsia-50 text-fuchsia-800 hover:bg-fuchsia-100 cursor-pointer ring-2 ring-fuchsia-200";
+                } else {
+                    cls += "border-2 border-dashed border-fuchsia-300 bg-white text-slate-400 hover:border-fuchsia-500 hover:bg-fuchsia-50/40 cursor-pointer";
+                }
+                dropEl.className = cls;
+            });
+        }
+
+        function initTask2() {
+            t2ShuffledBank = shuffleArray(task2WordPool);
+
+            document.querySelectorAll(".t2-dropzone").forEach((dropEl) => {
+                const gapId = Number(dropEl.dataset.gap);
+
+                dropEl.addEventListener("dragstart", (e) => {
+                    const chip = t2Placed[gapId];
+                    if (!chip || isSubmittedAndLocked) {
+                        e.preventDefault();
+                        return;
+                    }
+                    t2SelectedChipId = null;
+                    e.dataTransfer.setData("text/plain", JSON.stringify({ source: "gap", fromGapId: gapId, chipId: chip.id }));
+                    e.dataTransfer.effectAllowed = "move";
+                    dropEl.classList.add("opacity-50");
+                });
+
+                dropEl.addEventListener("dragend", () => dropEl.classList.remove("opacity-50"));
+
+                dropEl.addEventListener("dragover", (e) => {
+                    if (isSubmittedAndLocked) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    dropEl.classList.add("ring-2", "ring-fuchsia-400", "scale-105");
+                });
+
+                dropEl.addEventListener("dragleave", () => {
+                    dropEl.classList.remove("ring-2", "ring-fuchsia-400", "scale-105");
+                });
+
+                dropEl.addEventListener("drop", (e) => {
+                    if (isSubmittedAndLocked) return;
+                    e.preventDefault();
+                    dropEl.classList.remove("ring-2", "ring-fuchsia-400", "scale-105");
+                    let payload;
+                    try {
+                        payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                    } catch (err) {
+                        return;
+                    }
+                    if (!payload || !payload.chipId) return;
+
+                    clearMissing(dropEl);
+                    if (payload.source === "bank") {
+                        const chipObj = task2WordPool.find((c) => c.id === payload.chipId);
+                        if (chipObj) t2Placed[gapId] = chipObj;
+                    } else if (payload.source === "gap") {
+                        const fromGapId = Number(payload.fromGapId);
+                        if (fromGapId === gapId) return;
+                        const dragged = t2Placed[fromGapId];
+                        const existing = t2Placed[gapId];
+                        t2Placed[gapId] = dragged;
+                        t2Placed[fromGapId] = existing || null;
+                    }
+                    renderTask2();
+                });
+
+                dropEl.addEventListener("click", () => {
+                    if (isSubmittedAndLocked) return;
+                    if (t2SelectedChipId) {
+                        const chipObj = task2WordPool.find((c) => c.id === t2SelectedChipId);
+                        if (chipObj) {
+                            t2Placed[gapId] = chipObj;
+                            t2SelectedChipId = null;
+                            clearMissing(dropEl);
+                        }
+                    } else if (t2Placed[gapId]) {
+                        t2Placed[gapId] = null;
+                    }
+                    renderTask2();
+                });
+            });
+
+            const bankWrap = document.getElementById("t2-word-bank-wrap");
+            bankWrap.addEventListener("dragover", (e) => {
+                if (isSubmittedAndLocked) return;
+                e.preventDefault();
+                bankWrap.classList.add("border-fuchsia-500", "bg-fuchsia-50");
+            });
+            bankWrap.addEventListener("dragleave", () => {
+                bankWrap.classList.remove("border-fuchsia-500", "bg-fuchsia-50");
+            });
+            bankWrap.addEventListener("drop", (e) => {
+                if (isSubmittedAndLocked) return;
+                e.preventDefault();
+                bankWrap.classList.remove("border-fuchsia-500", "bg-fuchsia-50");
+                let payload;
+                try {
+                    payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                } catch (err) {
+                    return;
+                }
+                if (payload && payload.source === "gap") {
+                    t2Placed[Number(payload.fromGapId)] = null;
+                    renderTask2();
+                }
+            });
+
+            document.getElementById("t2-reset-btn").addEventListener("click", () => {
+                if (isSubmittedAndLocked) return;
+                task2Answers.forEach((item) => {
+                    t2Placed[item.id] = null;
+                    clearMissing(document.getElementById("t2-drop-" + item.id));
+                    document.getElementById("t2-fb-" + item.id).classList.add("hidden");
+                });
+                t2SelectedChipId = null;
+                renderTask2();
+            });
+
+            renderTask2();
+        }
+
+        // ==========================================
+        // TASK 3: PASSIVE VOICE PILL SELECTION
+        // ==========================================
+
+        function renderTask3() {
+            const container = document.getElementById("task3-container");
+            container.innerHTML = "";
+
+            task3Data.forEach((item) => {
+                const card = document.createElement("div");
+                card.id = "t3-card-" + item.id;
+                card.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 transition-all space-y-3.5";
+
+                const sentence = document.createElement("p");
+                sentence.className = "text-sm sm:text-base text-slate-800 leading-relaxed";
+
+                const numSpan = document.createElement("span");
+                numSpan.className = "font-bold text-fuchsia-800 mr-1";
+                numSpan.textContent = item.id + ".";
+
+                const blankSlot = document.createElement("span");
+                blankSlot.id = "t3-blank-" + item.id;
+                blankSlot.className = "inline-flex items-center justify-center min-w-[100px] px-3 py-0.5 mx-1 rounded-lg border-2 border-dashed border-orange-400 bg-orange-50/70 text-orange-800 font-extrabold text-sm align-baseline transition";
+                blankSlot.textContent = "________";
+
+                sentence.appendChild(numSpan);
+                sentence.appendChild(document.createTextNode(" " + item.before + " "));
+                sentence.appendChild(blankSlot);
+                sentence.appendChild(document.createTextNode(" " + item.after));
+                card.appendChild(sentence);
+
+                const pillsRow = document.createElement("div");
+                pillsRow.className = "flex flex-wrap items-center gap-2";
+
+                item.choices.forEach((choice) => {
+                    const pill = document.createElement("button");
+                    pill.type = "button";
+                    pill.dataset.choice = choice;
+                    pill.className = "t3-pill px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-fuchsia-600 hover:bg-fuchsia-50 text-sm font-bold text-slate-700 transition active:scale-95";
+                    pill.textContent = choice;
+                    pill.addEventListener("click", () => {
+                        if (isSubmittedAndLocked) return;
+                        t3State[item.id] = choice;
+                        clearMissing(card);
+                        blankSlot.textContent = choice;
+                        blankSlot.className = "inline-flex items-center justify-center min-w-[100px] px-3 py-0.5 mx-1 rounded-lg border-2 border-fuchsia-800 bg-fuchsia-800 text-white font-extrabold text-sm align-baseline shadow-sm transition";
+                        card.querySelectorAll(".t3-pill").forEach((p) => {
+                            if (p.dataset.choice === choice) {
+                                p.className = "t3-pill px-4 py-2 rounded-xl border-2 border-fuchsia-800 bg-fuchsia-800 text-white text-sm font-bold shadow-sm transition";
+                            } else {
+                                p.className = "t3-pill px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-fuchsia-600 hover:bg-fuchsia-50 text-sm font-bold text-slate-700 transition active:scale-95";
+                            }
+                        });
+                    });
+                    pillsRow.appendChild(pill);
+                });
+
+                card.appendChild(pillsRow);
+
+                const fb = document.createElement("p");
+                fb.id = "t3-fb-" + item.id;
+                fb.className = "hidden text-xs font-bold";
+                card.appendChild(fb);
+
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // TASK 4: SENTENCE BUILDER
+        // ==========================================
+
+        function renderTask4() {
+            const container = document.getElementById("task4-container");
+            container.innerHTML = "";
+
+            task4Data.forEach((item) => {
+                const initialShuffled = shuffleWordsNotIdentical(item.words);
+                t4State[item.id] = {
+                    initialShuffled: initialShuffled,
+                    bank: initialShuffled.slice(),
+                    answer: []
+                };
+
+                const card = document.createElement("div");
+                card.id = "t4-card-" + item.id;
+                card.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3 transition-colors";
+
+                const header = document.createElement("div");
+                header.className = "flex items-center justify-between gap-2";
+
+                const title = document.createElement("span");
+                title.className = "text-sm font-bold text-slate-700";
+                title.textContent = "Sentence " + item.id;
+
+                const resetBtn = document.createElement("button");
+                resetBtn.type = "button";
+                resetBtn.className = "t4-reset-btn text-xs font-bold text-slate-500 hover:text-fuchsia-800 px-2.5 py-1.5 rounded-lg hover:bg-fuchsia-100 transition";
+                resetBtn.textContent = "Reset";
+                resetBtn.addEventListener("click", () => {
+                    if (isSubmittedAndLocked) return;
+                    t4State[item.id].bank = t4State[item.id].initialShuffled.slice();
+                    t4State[item.id].answer = [];
+                    clearMissing(card);
+                    updateTask4UI(item.id);
+                });
+
+                header.appendChild(title);
+                header.appendChild(resetBtn);
+
+                const answerZone = document.createElement("div");
+                answerZone.id = "t4-answer-" + item.id;
+                answerZone.className = "min-h-[54px] p-2.5 rounded-xl border-2 border-dashed border-fuchsia-300 bg-white flex flex-wrap items-center gap-2 transition-colors";
+
+                const bankZone = document.createElement("div");
+                bankZone.id = "t4-bank-" + item.id;
+                bankZone.className = "flex flex-wrap items-center gap-2 pt-0.5";
+
+                const fb = document.createElement("p");
+                fb.id = "t4-fb-" + item.id;
+                fb.className = "hidden text-xs font-bold";
+
+                card.appendChild(header);
+                card.appendChild(answerZone);
+                card.appendChild(bankZone);
+                card.appendChild(fb);
+                container.appendChild(card);
+
+                updateTask4UI(item.id);
+            });
+        }
+
+        function updateTask4UI(sentenceId) {
+            const state = t4State[sentenceId];
+            const answerZone = document.getElementById("t4-answer-" + sentenceId);
+            const bankZone = document.getElementById("t4-bank-" + sentenceId);
+            const card = document.getElementById("t4-card-" + sentenceId);
+
+            answerZone.innerHTML = "";
+            bankZone.innerHTML = "";
+
+            if (state.answer.length === 0) {
+                const ph = document.createElement("span");
+                ph.className = "text-xs sm:text-sm text-slate-400 px-1 select-none";
+                ph.textContent = "Click words below to build the sentence...";
+                answerZone.appendChild(ph);
+            } else {
+                state.answer.forEach((tile) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "t4-tile px-3.5 py-2 rounded-xl bg-fuchsia-800 hover:bg-fuchsia-900 text-white text-sm font-bold shadow-sm transition active:scale-95";
+                    btn.textContent = tile.word;
+                    btn.addEventListener("click", () => {
+                        if (isSubmittedAndLocked) return;
+                        state.answer = state.answer.filter((t) => t.id !== tile.id);
+                        state.bank.push(tile);
+                        updateTask4UI(sentenceId);
+                    });
+                    answerZone.appendChild(btn);
+                });
+            }
+
+            if (state.bank.length === 0) {
+                clearMissing(card);
+                const done = document.createElement("span");
+                done.className = "text-xs font-semibold text-fuchsia-800 select-none";
+                done.textContent = "All words placed ✓ (click any word above to move it back)";
+                bankZone.appendChild(done);
+            } else {
+                state.bank.forEach((tile) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "t4-tile px-3.5 py-2 rounded-xl bg-white hover:bg-fuchsia-50 border border-slate-300 hover:border-fuchsia-500 text-slate-800 text-sm font-semibold shadow-sm transition active:scale-95";
+                    btn.textContent = tile.word;
+                    btn.addEventListener("click", () => {
+                        if (isSubmittedAndLocked) return;
+                        state.bank = state.bank.filter((t) => t.id !== tile.id);
+                        state.answer.push(tile);
+                        updateTask4UI(sentenceId);
+                    });
+                    bankZone.appendChild(btn);
+                });
+            }
+        }
+
+        // ==========================================
+        // TASK 5: CREATIVE WRITING
+        // ==========================================
+
+        function renderTask5() {
+            const container = document.getElementById("task5-container");
+            container.innerHTML = "";
+
+            task5Data.forEach((item) => {
+                const card = document.createElement("div");
+                card.id = "t5-card-" + item.id;
+                card.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 transition-all space-y-2.5";
+
+                const badge = document.createElement("span");
+                badge.className = "inline-block px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-900 text-xs font-extrabold";
+                badge.textContent = item.id + ". " + item.badge;
+
+                const label = document.createElement("label");
+                label.htmlFor = "t5-input-" + item.id;
+                label.className = "block text-sm sm:text-base font-semibold text-slate-800 leading-snug";
+                label.textContent = item.question;
+
+                const ta = document.createElement("textarea");
+                ta.id = "t5-input-" + item.id;
+                ta.rows = 4;
+                ta.placeholder = "Write 3–4 sentences in English here...";
+                ta.className = "t5-textarea w-full p-3.5 rounded-xl border border-slate-300 bg-white text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-700 focus:border-fuchsia-700 transition resize-y";
+
+                ta.addEventListener("input", () => {
+                    if (ta.value.trim()) {
+                        clearMissing(card);
+                        clearMissing(ta);
+                    }
+                });
+
+                card.appendChild(badge);
+                card.appendChild(label);
+                card.appendChild(ta);
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // STRICT VALIDATION (ALL FIELDS REQUIRED)
+        // ==========================================
+
+        function validateAll() {
+            const missingElements = [];
+
+            // 1. Student Name
+            const nameInput = document.getElementById("studentName");
+            const nameError = document.getElementById("name-error");
+            clearMissing(nameInput);
+            nameError.classList.add("hidden");
+            if (!nameInput.value.trim()) {
+                markMissing(nameInput);
+                nameError.classList.remove("hidden");
+                missingElements.push(nameInput);
+            }
+
+            // 2. Task 1 (6 MC)
+            task1Data.forEach((item) => {
+                const card = document.getElementById("t1-card-" + item.id);
+                clearMissing(card);
+                if (!t1State[item.id]) {
+                    markMissing(card);
+                    missingElements.push(card);
+                }
+            });
+
+            // 3. Task 2 (6 Drag & Drop)
+            task2Answers.forEach((item) => {
+                const dropEl = document.getElementById("t2-drop-" + item.id);
+                clearMissing(dropEl);
+                if (!t2Placed[item.id]) {
+                    markMissing(dropEl);
+                    missingElements.push(dropEl);
+                }
+            });
+
+            // 4. Task 3 (5 Passive Voice)
+            task3Data.forEach((item) => {
+                const card = document.getElementById("t3-card-" + item.id);
+                clearMissing(card);
+                if (!t3State[item.id]) {
+                    markMissing(card);
+                    missingElements.push(card);
+                }
+            });
+
+            // 5. Task 4 (4 Sentence Builders — all tiles must be placed)
+            task4Data.forEach((item) => {
+                const card = document.getElementById("t4-card-" + item.id);
+                clearMissing(card);
+                if (t4State[item.id].bank.length > 0) {
+                    markMissing(card);
+                    missingElements.push(card);
+                }
+            });
+
+            // 6. Task 5 (2 Creative Writing textareas)
+            task5Data.forEach((item) => {
+                const card = document.getElementById("t5-card-" + item.id);
+                const ta = document.getElementById("t5-input-" + item.id);
+                clearMissing(card);
+                clearMissing(ta);
+                if (!ta.value.trim()) {
+                    markMissing(card);
+                    markMissing(ta);
+                    missingElements.push(ta);
+                }
+            });
+
+            if (missingElements.length > 0) {
+                showIncompleteWarning(missingElements.length);
+                const firstMissing = missingElements[0];
+                firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+                if (firstMissing.tagName === "INPUT" || firstMissing.tagName === "TEXTAREA") {
+                    setTimeout(() => firstMissing.focus({ preventScroll: true }), 350);
+                }
+                return false;
+            }
+
+            hideIncompleteWarning();
+            return true;
+        }
+
+        // ==========================================
+        // LOCK CONTROLS AFTER GRADING
+        // ==========================================
+
+        function lockAllControls() {
+            isSubmittedAndLocked = true;
+            document.getElementById("studentName").disabled = true;
+            document.getElementById("t2-reset-btn").disabled = true;
+
+            document.querySelectorAll(".t1-opt, .t2-chip, .t2-dropzone, .t3-pill, .t4-tile, .t4-reset-btn").forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.add("cursor-not-allowed");
+            });
+
+            document.querySelectorAll(".t5-textarea").forEach((ta) => {
+                ta.disabled = true;
+                ta.classList.add("bg-slate-100", "text-slate-600", "cursor-not-allowed");
+            });
+        }
+
+        // ==========================================
+        // TELEGRAM PLAIN-TEXT SENDER (CHUNKED)
+        // ==========================================
+
+        function splitIntoChunks(text, maxLen = 3800) {
+            if (text.length <= maxLen) return [text];
+            const lines = text.split("\n");
+            const chunks = [];
+            let current = "";
+
+            for (const line of lines) {
+                if (line.length > maxLen) {
+                    if (current.trim()) {
+                        chunks.push(current.trim());
+                        current = "";
+                    }
+                    for (let i = 0; i < line.length; i += maxLen) {
+                        chunks.push(line.slice(i, i + maxLen));
+                    }
+                    continue;
+                }
+                if ((current + "\n" + line).length > maxLen) {
+                    if (current.trim()) chunks.push(current.trim());
+                    current = line;
+                } else {
+                    current = current ? current + "\n" + line : line;
+                }
+            }
+            if (current.trim()) chunks.push(current.trim());
+            return chunks;
+        }
+
+        async function sendPlainTextToTelegram(messageText) {
+            const chunks = splitIntoChunks(messageText, 3800);
+            const url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+
+            for (const chunk of chunks) {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: chunk
+                    })
+                });
+                const data = await response.json();
+                if (!response.ok || !data.ok) {
+                    throw new Error(data.description || "Telegram API error");
+                }
+            }
+        }
+
+        // ==========================================
+        // GRADING & FORM SUBMISSION
+        // ==========================================
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById("submit-btn");
+            const submitBtnText = document.getElementById("submit-btn-text");
+            const resultBanner = document.getElementById("result-banner");
+            const resultTitle = document.getElementById("result-title");
+            const resultMessage = document.getElementById("result-message");
+
+            if (isSubmittedAndLocked && !lastPreparedReport) {
+                return;
+            }
+
+            if (!lastPreparedReport) {
+                if (!validateAll()) {
+                    return;
+                }
+
+                const studentName = document.getElementById("studentName").value.trim();
+
+                // --- Grade Task 1: Emergency Decisions (6 pts) ---
+                let t1Score = 0;
+                const t1Mistakes = [];
+                task1Data.forEach((item) => {
+                    const userKey = t1State[item.id];
+                    const isCorrect = userKey === item.correct;
+                    const card = document.getElementById("t1-card-" + item.id);
+                    const fb = document.getElementById("t1-fb-" + item.id);
+                    const userObj = item.options.find((o) => o.key === userKey);
+                    const correctObj = item.options.find((o) => o.key === item.correct);
+
+                    setCardGradeStyle(card, isCorrect);
+                    fb.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                    if (isCorrect) {
+                        t1Score++;
+                        fb.classList.add("text-emerald-700");
+                        fb.textContent = "✓ Correct!";
+                    } else {
+                        fb.classList.add("text-rose-700");
+                        fb.textContent = "✗ Correct answer: " + correctObj.key + ") " + correctObj.text;
+                        t1Mistakes.push("  - Q" + item.id + ": " + userObj.text + " (correct: " + correctObj.text + ")");
+                    }
+                });
+                showScoreBadge("task1-score-badge", t1Score, task1Data.length);
+
+                // --- Grade Task 2: Diary Drag & Drop (6 pts) ---
+                let t2Score = 0;
+                t2Graded = {};
+                t2SelectedChipId = null;
+                const t2Mistakes = [];
+
+                task2Answers.forEach((item) => {
+                    const placed = t2Placed[item.id];
+                    const rawVal = placed ? placed.word : "";
+                    const isCorrect = rawVal === item.answer;
+                    const fb = document.getElementById("t2-fb-" + item.id);
+                    t2Graded[item.id] = isCorrect;
+
+                    if (isCorrect) {
+                        t2Score++;
+                        fb.className = "text-[11px] font-bold text-emerald-700 leading-tight mt-0.5";
+                        fb.textContent = "✓";
+                    } else {
+                        fb.className = "text-[11px] font-bold text-rose-700 leading-tight mt-0.5";
+                        fb.textContent = "→ " + item.answer;
+                        t2Mistakes.push("  - Gap " + item.id + ': "' + rawVal + '" (correct: "' + item.answer + '")');
+                    }
+                });
+                renderTask2();
+                showScoreBadge("task2-score-badge", t2Score, task2Answers.length);
+
+                // --- Grade Task 3: Passive Voice (5 pts) ---
+                let t3Score = 0;
+                const t3Mistakes = [];
+                task3Data.forEach((item) => {
+                    const userVal = t3State[item.id];
+                    const isCorrect = userVal === item.correct;
+                    const card = document.getElementById("t3-card-" + item.id);
+                    const blank = document.getElementById("t3-blank-" + item.id);
+                    const fb = document.getElementById("t3-fb-" + item.id);
+
+                    setCardGradeStyle(card, isCorrect);
+                    fb.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                    if (isCorrect) {
+                        t3Score++;
+                        blank.className = "inline-flex items-center justify-center min-w-[100px] px-3 py-0.5 mx-1 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-sm align-baseline shadow-sm";
+                        fb.classList.add("text-emerald-700");
+                        fb.textContent = "✓ Correct!";
+                    } else {
+                        blank.className = "inline-flex items-center justify-center min-w-[100px] px-3 py-0.5 mx-1 rounded-lg border-2 border-rose-600 bg-rose-600 text-white font-extrabold text-sm align-baseline shadow-sm";
+                        fb.classList.add("text-rose-700");
+                        fb.textContent = "✗ Correct form: " + item.correct;
+                        t3Mistakes.push("  - Q" + item.id + ': "' + userVal + '" (correct: "' + item.correct + '")');
+                    }
+                });
+                showScoreBadge("task3-score-badge", t3Score, task3Data.length);
+
+                // --- Grade Task 4: Sentence Builder (4 pts) ---
+                let t4Score = 0;
+                const t4Lines = [];
+                task4Data.forEach((item) => {
+                    const card = document.getElementById("t4-card-" + item.id);
+                    const fb = document.getElementById("t4-fb-" + item.id);
+                    const built = t4State[item.id].answer.map((t) => t.word).join(" ").trim();
+                    const isCorrect = built === item.correct;
+
+                    setCardGradeStyle(card, isCorrect);
+                    fb.classList.remove("hidden", "text-emerald-700", "text-rose-700");
+
+                    if (isCorrect) {
+                        t4Score++;
+                        fb.classList.add("text-emerald-700");
+                        fb.textContent = "✓ Correct!";
+                        t4Lines.push("  ✅ " + item.id + ". " + built);
+                    } else {
+                        fb.classList.add("text-rose-700");
+                        fb.textContent = "✗ Correct: " + item.correct;
+                        t4Lines.push("  ❌ " + item.id + ". " + built + "\n     Correct: " + item.correct);
+                    }
+                });
+                showScoreBadge("task4-score-badge", t4Score, task4Data.length);
+
+                // --- Collect Task 5: Creative Writing ---
+                const t5Lines = task5Data.map((item) => {
+                    const val = document.getElementById("t5-input-" + item.id).value.trim();
+                    return item.id + ") " + item.badge + ":\n" + val;
+                });
+                document.getElementById("task5-status-badge").classList.remove("hidden");
+
+                // --- Totals & Breakdown ---
+                const totalScore = t1Score + t2Score + t3Score + t4Score;
+                const maxScore = 21;
+                const percent = Math.round((totalScore / maxScore) * 100);
+
+                document.getElementById("result-score").textContent = totalScore + " / " + maxScore;
+                document.getElementById("result-percent").textContent = percent + "%";
+
+                const breakdown = document.getElementById("result-breakdown");
+                breakdown.innerHTML = "";
+                [
+                    { label: "Task 1 (MC)", val: t1Score + " / 6" },
+                    { label: "Task 2 (Diary)", val: t2Score + " / 6" },
+                    { label: "Task 3 (Passive)", val: t3Score + " / 5" },
+                    { label: "Task 4 (Order)", val: t4Score + " / 4" },
+                    { label: "Task 5 (Writing)", val: "Manual" }
+                ].forEach((part) => {
+                    const box = document.createElement("div");
+                    box.className = "bg-white/90 rounded-xl p-2 text-center border border-black/5";
+                    const lbl = document.createElement("div");
+                    lbl.className = "text-slate-500";
+                    lbl.textContent = part.label;
+                    const val = document.createElement("div");
+                    val.className = "font-bold text-slate-900 mt-0.5";
+                    val.textContent = part.val;
+                    box.appendChild(lbl);
+                    box.appendChild(val);
+                    breakdown.appendChild(box);
+                });
+
+                // --- Build Plain-Text Telegram Report ---
+                const reportLines = [
+                    "🚀 Lesson 24: Mars Mission — Home Practice",
+                    "👤 Student: " + studentName,
+                    "🏆 Auto-Graded Score: " + totalScore + " / " + maxScore + " (" + percent + "%)",
+                    "",
+                    "1️⃣ Task 1 (Emergency Decisions): " + t1Score + "/6",
+                    t1Mistakes.length ? t1Mistakes.join("\n") : "  ✅ No mistakes!",
+                    "",
+                    "2️⃣ Task 2 (Astronaut's Diary): " + t2Score + "/6",
+                    t2Mistakes.length ? t2Mistakes.join("\n") : "  ✅ No mistakes!",
+                    "",
+                    "3️⃣ Task 3 (Passive Voice): " + t3Score + "/5",
+                    t3Mistakes.length ? t3Mistakes.join("\n") : "  ✅ No mistakes!",
+                    "",
+                    "4️⃣ Task 4 (Sentence Builder): " + t4Score + "/4",
+                    t4Lines.join("\n"),
+                    "",
+                    "✍️ Task 5 (Creative Writing — Teacher Review):",
+                    t5Lines.join("\n\n")
+                ];
+                lastPreparedReport = reportLines.join("\n");
+                lockAllControls();
+            }
+
+            // --- Send Report to Telegram ---
+            submitBtn.disabled = true;
+            submitBtnText.textContent = "Надсилаємо...";
+
+            try {
+                await sendPlainTextToTelegram(lastPreparedReport);
+                lastPreparedReport = null;
+
+                resultBanner.className = "rounded-2xl p-5 sm:p-6 border bg-emerald-50 border-emerald-300 text-emerald-950 transition-all space-y-4";
+                resultTitle.textContent = "Відправлено вчителю ✅";
+                resultMessage.textContent = "Чудова робота, астронавте! Прокрути сторінку вгору, щоб переглянути свої відповіді та підказки.";
+                submitBtnText.textContent = "Відправлено вчителю ✅";
+            } catch (error) {
+                console.error("Telegram send error:", error);
+                resultBanner.className = "rounded-2xl p-5 sm:p-6 border bg-rose-50 border-rose-300 text-rose-950 transition-all space-y-4";
+                resultTitle.textContent = "Не вдалося надіслати вчителю ⚠️";
+                resultMessage.textContent = "Твої відповіді перевірено вище, але сталася помилка з'єднання. Перевір інтернет і натисни кнопку ще раз.";
+                submitBtn.disabled = false;
+                submitBtnText.textContent = "Спробувати надіслати ще раз";
+            } finally {
+                resultBanner.classList.remove("hidden");
+                resultBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Render all 5 brand-new tasks
+            renderTask1();
+            initTask2();
+            renderTask3();
+            renderTask4();
+            renderTask5();
+
+            // 2. Collapsible Mission Help Panel
+            const helpToggle = document.getElementById("help-toggle");
+            const helpPanel = document.getElementById("help-panel");
+            const helpChevron = document.getElementById("help-chevron");
+
+            helpToggle.addEventListener("click", () => {
+                const isHidden = helpPanel.classList.toggle("hidden");
+                helpToggle.setAttribute("aria-expanded", String(!isHidden));
+                helpChevron.classList.toggle("rotate-180", !isHidden);
+            });
+
+            // 3. Ukrainian Hint buttons
+            document.querySelectorAll(".hint-toggle-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const targetId = btn.dataset.hintTarget;
+                    const hintBox = document.getElementById(targetId);
+                    if (hintBox) hintBox.classList.toggle("hidden");
+                });
+            });
+
+            // 4. Close incomplete warning toast
+            document.getElementById("close-toast-btn").addEventListener("click", () => {
+                document.getElementById("incomplete-toast").classList.add("hidden");
+            });
+
+            // 5. Clear student name error on input
+            const nameInput = document.getElementById("studentName");
+            nameInput.addEventListener("input", () => {
+                if (nameInput.value.trim()) {
+                    clearMissing(nameInput);
+                    document.getElementById("name-error").classList.add("hidden");
+                }
+            });
+
+            // 6. Auto-fill student name from URL (?name=...)
+            const params = new URLSearchParams(window.location.search);
+            const nameFromUrl = params.get("name");
+            if (nameFromUrl) {
+                nameInput.value = nameFromUrl;
+            }
+
+            // 7. Form submission
+            document.getElementById("homework-form").addEventListener("submit", handleSubmit);
+        });
+    </script>
+</body>
+</html>
